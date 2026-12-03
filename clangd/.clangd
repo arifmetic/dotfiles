@@ -1,0 +1,27 @@
+CompileFlags:
+  Add:
+    - -D__GNUC__
+    - -Wno-unknown-warning-option
+  Remove:
+    # GCC-only flags that clangd's embedded clang rejects
+    - -mfunction-return=*
+    - -mindirect-branch*
+    - -mrecord-mcount
+    - -mpreferred-stack-boundary=*
+    - -fno-allow-store-data-races
+    - -fconserve-stack
+    - -mno-fp-ret-in-387
+    - -mskip-rax-setup
+    - --param=*
+    # arm64 GCC-only flags clang's driver rejects as hard errors
+    # (unknown argument / unknown ABI -> no AST -> clangd -32001)
+    - -fmin-function-alignment=*
+    - -mabi=*
+  # Point clangd at the compiler you actually build with so it picks up
+  # the right system/target headers. Use a cross-gcc for cross builds,
+  # e.g. /usr/bin/aarch64-linux-gnu-gcc.
+  Compiler: /usr/bin/gcc
+
+Diagnostics:
+  Suppress:
+    - unknown-warning-option
